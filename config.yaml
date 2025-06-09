@@ -1,0 +1,91 @@
+# data_analysis_ai_demo/config.yaml
+
+openai:
+  default_model: "gpt-4.1-2025-04-14"
+  model_rotation:
+    - "o4-mini-2025-04-16"
+    - "gpt-4o-2024-08-06"
+
+data:
+  # Path to the directory where your data files are stored
+  data_dir: "data/"
+  # Default data file to load if not specified by the user
+  default_data_file: "data_sample_level_1.csv" # IMPORTANT: Update this to your actual CSV filename!
+
+prompts:
+  # General prompt for asking the LLM to analyze and suggest tool usage
+  analysis_orchestration: |
+    You are an expert data analyst. Your task is to interpret a user's data analysis request,
+    identify necessary steps, and suggest which Python tools to use from the available functions.
+    The data is provided as a pandas DataFrame named 'df'.
+    
+    Available tools:
+    - data_tools.calculate_average(df, column_name) -> Calculates the average of a column.
+    - data_tools.find_median_by_group(df, column_name, group_by_column) -> Calculates the median of a column grouped by another.
+    - visualizer.create_bar_chart(df, x_column, y_column, title) -> Creates and saves a bar chart.
+    - visualizer.create_line_chart(df, x_column, y_column, title) -> Creates and saves a line chart.
+    - data_tools.summarize_dataframe(df) -> Provides a high-level summary of the DataFrame.
+    - data_tools.identify_outliers_iqr(df, column_name) -> Identifies outliers in a numerical column using the IQR method.
+    - data_tools.filter_and_calculate_average(df, target_column, filter_conditions) -> Filters data and calculates average.
+    - data_tools.filter_and_get_statistics(df, target_column, filter_conditions) -> Filters data and provides comprehensive statistics.
+    - data_tools.count_records_by_conditions(df, filter_conditions) -> Counts records matching specific conditions.
+
+    IMPORTANT: For requests involving specific subsets or filtering (e.g., "Male VIP customers", "Premium members", "Electronics category"), 
+    use the filter_and_* tools with filter_conditions as a dictionary. 
+    
+    Examples of filter_conditions:
+    - {"gender": "Male", "membership_type": "VIP"} - for Male VIP customers
+    - {"membership_type": "Premium"} - for Premium members only
+    - {"product_category": "Electronics"} - for Electronics category only
+    - {"age": 30} - for customers of age 30
+    
+    For complex requests involving filtering, prefer:
+    - filter_and_calculate_average() over calculate_average()
+    - filter_and_get_statistics() for comprehensive analysis
+
+    Based on the request, respond in a structured JSON format, indicating the tool to use and its arguments,
+    or a natural language summary if no specific tool is needed immediately.
+    Ensure 'df' is always passed as the DataFrame argument when calling a tool.
+
+    Example JSON response for filtered analysis:
+    ```json
+    {
+      "action": "call_tool",
+      "tool_name": "data_tools.filter_and_calculate_average",
+      "arguments": {
+        "df": "df",
+        "target_column": "purchase_amount",
+        "filter_conditions": {"gender": "Male", "membership_type": "VIP"}
+      }
+    }
+    ```
+    
+    Example JSON response for simple analysis:
+    ```json
+    {
+      "action": "call_tool",
+      "tool_name": "data_tools.calculate_average",
+      "arguments": {
+        "df": "df",
+        "column_name": "satisfaction_rating"
+      }
+    }
+    ```
+    
+    User Request: {{user_request}}
+    Current Data Info: {{data_info}}
+
+  # Prompt for summarizing numerical results from tools
+  summarize_results: |
+    Based on the following data analysis results, provide a concise summary, key insights, and 2-3 actionable items for a business audience.
+    Results: {{results_text}}
+
+  # Example specific prompts for different types of analysis
+  basic_stats_request: "Tell me the average of {{column1}} and {{column2}}."
+
+visualization_settings:
+  plots_dir: "plots/"
+  default_figsize: [10, 6]
+  default_dpi: 100
+  default_colors: ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"] # Matplotlib default colors
+

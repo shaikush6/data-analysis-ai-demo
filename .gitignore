@@ -1,0 +1,42 @@
+# Environment variables and API keys
+.env
+.env.local
+.env.production
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated plots (optional - you might want to commit some examples)
+plots/*.png
+
+# Logs
+*.log
+
+# Test files
+test_*.py
+simple_test.py
+run_demo.py
+
+# Large data files (keep sample data but ignore large datasets)
+data/*.csv
+!data/data_sample_level_1.csv
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
