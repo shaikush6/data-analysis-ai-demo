@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Analytics - Powered by Intelligence</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>AI Analytics</h1>
+                        <span class="logo-subtitle">Intelligent Insights</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="status-card" id="statusCard">
+                    <div class="status-icon">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                    </div>
+                    <div class="status-text">
+                        <div class="status-label">System Status</div>
+                        <div class="status-value" id="statusValue">Initializing...</div>
+                    </div>
+                </div>
+
+                <div class="data-info" id="dataInfo" style="display: none;">
+                    <h3><i class="fas fa-database"></i> Data Overview</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Records</span>
+                            <span class="info-value" id="recordCount">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Columns</span>
+                            <span class="info-value" id="columnCount">-</span>
+                        </div>
+                    </div>
+                    <button class="btn-secondary" id="viewDataBtn">
+                        <i class="fas fa-table"></i> View Data
+                    </button>
+                </div>
+
+                <div class="quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-query="Summarize the dataset">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Dataset Summary</span>
+                        </button>
+                        <button class="action-btn" data-query="What's the average purchase amount?">
+                            <i class="fas fa-calculator"></i>
+                            <span>Calculate Average</span>
+                        </button>
+                        <button class="action-btn" data-query="Find outliers in purchase amount">
+                            <i class="fas fa-search"></i>
+                            <span>Find Outliers</span>
+                        </button>
+                        <button class="action-btn" data-query="Create a bar chart showing purchase amounts by product category">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Create Chart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="example-queries">
+                    <h3><i class="fas fa-lightbulb"></i> Example Queries</h3>
+                    <ul>
+                        <li>Average purchase of Male VIP customers?</li>
+                        <li>Statistics for Electronics category</li>
+                        <li>How many Female Premium members?</li>
+                        <li>Show satisfaction by membership type</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="footer-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Powered by OpenAI GPT-4</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h2>Data Analysis Workspace</h2>
+                    <p class="header-subtitle">Ask questions in natural language</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="clearChatBtn" title="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="btn-icon" id="settingsBtn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <div class="welcome-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>Welcome to AI Data Analytics</h2>
+                    <p>Ask me anything about your data, and I'll help you analyze it!</p>
+                    <div class="welcome-features">
+                        <div class="feature-tag"><i class="fas fa-check"></i> Natural Language Processing</div>
+                        <div class="feature-tag"><i class="fas fa-check"></i> Smart Visualizations</div>
+                        <div class="feature-tag"><i class="fas fa-check"></i> AI-Powered Insights</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <form id="queryForm" class="input-form">
+                    <div class="input-wrapper">
+                        <textarea
+                            id="queryInput"
+                            placeholder="Ask me anything about your data..."
+                            rows="1"
+                            maxlength="500"
+                        ></textarea>
+                        <div class="input-actions">
+                            <div class="char-counter">
+                                <span id="charCount">0</span>/500
+                            </div>
+                            <button type="submit" class="btn-send" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Data Preview Modal -->
+    <div class="modal" id="dataModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-table"></i> Data Preview</h3>
+                <button class="modal-close" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="dataPreviewContent">
+                <div class="loading-spinner">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                    <p>Loading data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
